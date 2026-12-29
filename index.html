@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anil Wholesaler | Mobile Wholesale Store</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #101010;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #000;
+    padding: 25px 15px;
+    text-align: center;
+    border-bottom: 2px solid #d4af37;
+}
+
+header h1 {
+    color: #d4af37;
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    color: #aaa;
+}
+
+nav {
+    background: #1c1c1c;
+    padding: 16px;
+    text-align: center;
+}
+
+nav a {
+    color: #d4af37;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.banner {
+    background: linear-gradient(135deg, #161616, #4b3910);
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.banner h2 {
+    color: #f1d275;
+    font-size: 32px;
+}
+
+.banner p {
+    color: #eee;
+}
+
+.search-box {
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.search-box input {
+    width: 100%;
+    max-width: 550px;
+    padding: 15px;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    background: #222;
+    color: white;
+    font-size: 16px;
+}
+
+.brands {
+    text-align: center;
+    padding: 10px;
+}
+
+.brands button {
+    background: #222;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    padding: 12px 20px;
+    margin: 5px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.brands button:hover,
+.brands button.active {
+    background: #d4af37;
+    color: black;
+}
+
+.products {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 30px 15px;
+}
+
+.product {
+    background: #1c1c1c;
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 22px;
+    width: 290px;
+    text-align: center;
+}
+
+.product h3 {
+    color: #f1d275;
+    font-size: 22px;
+}
+
+.brand-label {
+    color: #aaa;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.product select {
+    background: #292929;
+    color: white;
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    padding: 12px;
+    width: 100%;
+    margin: 12px 0;
+    font-size: 15px;
+}
+
+.online-price {
+    color: #aaa;
+    font-size: 17px;
+}
+
+.online-price del {
+    color: #999;
+}
+
+.our-price {
+    color: #f1d275;
+    font-size: 27px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.savings {
+    display: inline-block;
+    background: #163b29;
+    color: #64e6a2;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.product button {
+    display: block;
+    width: 100%;
+    background: #d4af37;
+    color: black;
+    border: none;
+    padding: 13px;
+    margin-top: 20px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.product button:hover {
+    background: #f1d275;
+}
+
+.stock {
+    color: #bbb;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.empty {
+    text-align: center;
+    color: #aaa;
+    padding: 20px;
+}
+
+footer {
+    background: black;
+    text-align: center;
+    padding: 30px;
+    color: #aaa;
+    border-top: 1px solid #333;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    .banner h2 {
+        font-size: 26px;
+    }
+
+    .product {
+        width: 100%;
+        max-width: 380px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ANIL WHOLESALER</h1>
+    <p>Premium Mobile Wholesale Store</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#products">Mobiles</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="banner">
+    <h2>Premium Smartphones</h2>
+    <p>Discover Our Best Wholesale Mobile Prices</p>
+</div>
+
+<div class="search-box">
+    <input
+        type="search"
+        id="search"
+        placeholder="Search Vivo, iQOO, OPPO, model or variant..."
+        oninput="renderProducts()">
+</div>
+
+<div class="brands">
+    <button class="active" onclick="filterBrand('all', this)">
+        All Brands
+    </button>
+
+    <button onclick="filterBrand('vivo', this)">
+        Vivo
+    </button>
+
+    <button onclick="filterBrand('iqoo', this)">
+        iQOO
+    </button>
+
+    <button onclick="filterBrand('oppo', this)">
+        OPPO
+    </button>
+</div>
+
+<section class="products" id="products"></section>
+
+<footer id="contact">
+    <h3 style="color:#d4af37">ANIL WHOLESALER</h3>
+    <p>Premium Mobile Wholesale Business</p>
+    <p>Contact us for stock availability and bulk orders.</p>
+    <p>© Anil Wholesaler. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// ===================================
+// PRODUCT PRICE LIST
+// Edit prices here whenever required.
+// ===================================
+
+const products = [
+    {
+        brand: "Vivo",
+        model: "Y11 5G",
+        variants: [
+            {
+                name: "4GB + 64GB",
+                online: 18999,
+                our: 17499
+            }
+        ]
+    },
+
+    {
+        brand: "Vivo",
+        model: "T5 Lite 5G",
+        variants: [
+            {
+                name: "4GB + 64GB",
+                online: 17499,
+                our: 16999
+            },
+            {
+                name: "4GB + 128GB",
+                online: 19999,
+                our: 19250
+            },
+            {
+                name: "6GB + 128GB",
+                online: 22499,
+                our: 22499
+            }
+        ]
+    },
+
+    {
+        brand: "Vivo",
+        model: "T5x",
+        variants: [
+            {
+                name: "6GB + 128GB",
+                online: 26999,
+                our: 25499
+            },
+            {
+                name: "8GB + 128GB",
+                online: 30999,
+                our: 28999
+            },
+            {
+                name: "8GB + 256GB",
+                online: 34999,
+                our: 33499
+            }
+        ]
+    },
+
+    {
+        brand: "iQOO",
+        model: "Z11X",
+        variants: [
+            {
+                name: "6GB + 128GB",
+                online: 26999,
+                our: 25999
+            },
+            {
+                name: "8GB + 128GB",
+                online: 30999,
+                our: 26999
+            }
+        ]
+    },
+
+    {
+        brand: "OPPO",
+        model: "K14",
+        variants: [
+            {
+                name: "6GB + 128GB",
+                online: 23999,
+                our: 22999
+            }
+        ]
+    }
+];
+
+let selectedBrand = "all";
+
+function formatPrice(price) {
+    return "₹" + price.toLocaleString("en-IN");
+}
+
+function filterBrand(brand, button) {
+    selectedBrand = brand;
+
+    document.querySelectorAll(".brands button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderProducts();
+}
+
+function renderProducts() {
+    const container = document.getElementById("products");
+
+    const search = document.getElementById("search")
+        .value.toLowerCase().trim();
+
+    container.innerHTML = "";
+
+    const filtered = products.filter(product => {
+        const matchesBrand =
+            selectedBrand === "all" ||
+            product.brand.toLowerCase() === selectedBrand;
+
+        const searchableText = (
+            product.brand + " " +
+            product.model + " " +
+            product.variants.map(v => v.name).join(" ")
+        ).toLowerCase();
+
+        return matchesBrand && searchableText.includes(search);
+    });
+
+    if (filtered.length === 0) {
+        container.innerHTML =
+            '<p class="empty">No matching mobiles found.</p>';
+        return;
+    }
+
+    filtered.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product";
+
+        const brand = document.createElement("p");
+        brand.className = "brand-label";
+        brand.textContent = product.brand;
+
+        const title = document.createElement("h3");
+        title.textContent = product.model;
+
+        const label = document.createElement("p");
+        label.textContent = "Select RAM / Storage";
+
+        const select = document.createElement("select");
+        select.setAttribute(
+            "aria-label",
+            "Select variant for " + product.model
+        );
+
+        product.variants.forEach((variant, index) => {
+            const option = document.createElement("option");
+            option.value = index;
+            option.textContent = variant.name;
+            select.appendChild(option);
+        });
+
+        const onlinePrice = document.createElement("p");
+        onlinePrice.className = "online-price";
+
+        const ourPrice = document.createElement("p");
+        ourPrice.className = "our-price";
+
+        const savings = document.createElement("p");
+        savings.className = "savings";
+
+        const stock = document.createElement("p");
+        stock.className = "stock";
+        stock.textContent = "Stock: Contact for availability";
+
+        const detailsButton = document.createElement("button");
+        detailsButton.textContent = "View Details";
+
+        function updateVariant() {
+            const variant = product.variants[Number(select.value)];
+
+            onlinePrice.innerHTML =
+                "Online Price: <del>" +
+                formatPrice(variant.online) +
+                "</del>";
+
+            ourPrice.textContent =
+                "Our Price: " + formatPrice(variant.our);
+
+            const saving = variant.online - variant.our;
+
+            savings.textContent =
+                saving > 0
+                ? "You Save " + formatPrice(saving)
+                : "Our Wholesale Price";
+        }
+
+        select.addEventListener("change", updateVariant);
+
+        detailsButton.addEventListener("click", () => {
+            const variant = product.variants[Number(select.value)];
+
+            alert(
+                product.brand + " " + product.model +
+                "\nVariant: " + variant.name +
+                "\nOnline Price: " + formatPrice(variant.online) +
+                "\nOur Price: " + formatPrice(variant.our) +
+                "\nSavings: " +
+                formatPrice(variant.online - variant.our) +
+                "\n\nContact Anil Wholesaler for stock availability."
+            );
+        });
+
+        card.append(
+            brand,
+            title,
+            label,
+            select,
+            onlinePrice,
+            ourPrice,
+            savings,
+            stock,
+            detailsButton
+        );
+
+        container.appendChild(card);
+
+        updateVariant();
+    });
+}
+
+renderProducts();
+
+</script>
+
+</body>
+</html>
