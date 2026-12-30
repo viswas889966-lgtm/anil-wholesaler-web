@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anil Wholesaler | Mobile Wholesale Store</title>
+
+<title>Anil Wholesaler | Premium Mobile Store</title>
 
 <style>
 * {
@@ -116,6 +118,15 @@ nav a {
     text-align: center;
 }
 
+.product img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
 .product h3 {
     color: #f1d275;
     font-size: 22px;
@@ -144,10 +155,6 @@ nav a {
     font-size: 17px;
 }
 
-.online-price del {
-    color: #999;
-}
-
 .our-price {
     color: #f1d275;
     font-size: 27px;
@@ -165,33 +172,23 @@ nav a {
     font-weight: bold;
 }
 
-.product button {
-    display: block;
-    width: 100%;
-    background: #d4af37;
-    color: black;
-    border: none;
-    padding: 13px;
-    margin-top: 20px;
-    border-radius: 7px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.product button:hover {
-    background: #f1d275;
-}
-
 .stock {
-    color: #bbb;
-    font-size: 13px;
+    font-size: 14px;
     margin-top: 15px;
+}
+
+.in-stock {
+    color: #70e6a6;
+}
+
+.out-stock {
+    color: #ff8585;
 }
 
 .empty {
     text-align: center;
     color: #aaa;
-    padding: 20px;
+    padding: 30px;
 }
 
 footer {
@@ -202,7 +199,7 @@ footer {
     border-top: 1px solid #333;
 }
 
-@media (max-width: 600px) {
+@media(max-width:600px) {
     header h1 {
         font-size: 24px;
     }
@@ -241,29 +238,19 @@ footer {
     <input
         type="search"
         id="search"
-        placeholder="Search Vivo, iQOO, OPPO, model or variant..."
-        oninput="renderProducts()">
+        placeholder="Search mobile brand, model or variant..."
+        aria-label="Search mobile products">
 </div>
 
-<div class="brands">
-    <button class="active" onclick="filterBrand('all', this)">
+<div class="brands" id="brandFilters">
+    <button class="active" data-brand="all">
         All Brands
     </button>
-
-    <button onclick="filterBrand('vivo', this)">
-        Vivo
-    </button>
-
-    <button onclick="filterBrand('iqoo', this)">
-        iQOO
-    </button>
-
-    <button onclick="filterBrand('oppo', this)">
-        OPPO
-    </button>
 </div>
 
-<section class="products" id="products"></section>
+<section class="products" id="products">
+    <p class="empty">Loading products...</p>
+</section>
 
 <footer id="contact">
     <h3 style="color:#d4af37">ANIL WHOLESALER</h3>
@@ -272,155 +259,160 @@ footer {
     <p>© Anil Wholesaler. All Rights Reserved.</p>
 </footer>
 
+<!-- Supabase library must load before our JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
 <script>
 
-// ===================================
-// PRODUCT PRICE LIST
-// Edit prices here whenever required.
-// ===================================
+// ========================================
+// ENTER YOUR SUPABASE CONNECTION DETAILS
+// ========================================
 
-const products = [
-    {
-        brand: "Vivo",
-        model: "Y11 5G",
-        variants: [
-            {
-                name: "4GB + 64GB",
-                online: 18999,
-                our: 17499
-            }
-        ]
-    },
+const SUPABASE_URL = "https://weqwiunfeznyhgreuuty.supabase.co";
 
-    {
-        brand: "Vivo",
-        model: "T5 Lite 5G",
-        variants: [
-            {
-                name: "4GB + 64GB",
-                online: 17499,
-                our: 16999
-            },
-            {
-                name: "4GB + 128GB",
-                online: 19999,
-                our: 19250
-            },
-            {
-                name: "6GB + 128GB",
-                online: 22499,
-                our: 22499
-            }
-        ]
-    },
+const SUPABASE_KEY = "sb_publishable_p0pnjFVe4dMA7wINYpXy3w_r8BwtSjZ";
 
-    {
-        brand: "Vivo",
-        model: "T5x",
-        variants: [
-            {
-                name: "6GB + 128GB",
-                online: 26999,
-                our: 25499
-            },
-            {
-                name: "8GB + 128GB",
-                online: 30999,
-                our: 28999
-            },
-            {
-                name: "8GB + 256GB",
-                online: 34999,
-                our: 33499
-            }
-        ]
-    },
+// ========================================
 
-    {
-        brand: "iQOO",
-        model: "Z11X",
-        variants: [
-            {
-                name: "6GB + 128GB",
-                online: 26999,
-                our: 25999
-            },
-            {
-                name: "8GB + 128GB",
-                online: 30999,
-                our: 26999
-            }
-        ]
-    },
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
-    {
-        brand: "OPPO",
-        model: "K14",
-        variants: [
-            {
-                name: "6GB + 128GB",
-                online: 23999,
-                our: 22999
-            }
-        ]
-    }
-];
-
+let products = [];
 let selectedBrand = "all";
 
+const $ = id => document.getElementById(id);
+
 function formatPrice(price) {
-    return "₹" + price.toLocaleString("en-IN");
+    return "₹" + Number(price).toLocaleString("en-IN");
 }
 
-function filterBrand(brand, button) {
-    selectedBrand = brand;
+function showStatus(message) {
+    const container = $("products");
+    container.replaceChildren();
 
-    document.querySelectorAll(".brands button")
-        .forEach(btn => btn.classList.remove("active"));
+    const paragraph = document.createElement("p");
+    paragraph.className = "empty";
+    paragraph.textContent = message;
 
-    button.classList.add("active");
+    container.appendChild(paragraph);
+}
 
+async function loadProducts() {
+    showStatus("Loading products...");
+
+    const { data, error } = await db
+        .from("products")
+        .select("*")
+        .order("id", { ascending: true });
+
+    if (error) {
+        console.error("Supabase error:", error);
+        showStatus("Unable to load products. Please try again.");
+        return;
+    }
+
+    products = data || [];
+
+    renderBrandFilters();
     renderProducts();
 }
 
+function renderBrandFilters() {
+    const container = $("brandFilters");
+
+    container.replaceChildren();
+
+    const brands = [
+        "all",
+        ...new Set(products.map(p => p.brand.toLowerCase()))
+    ];
+
+    brands.forEach(brand => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.dataset.brand = brand;
+
+        button.textContent =
+            brand === "all"
+                ? "All Brands"
+                : brand.toUpperCase();
+
+        if (brand === selectedBrand) {
+            button.classList.add("active");
+        }
+
+        button.addEventListener("click", () => {
+            selectedBrand = brand;
+            renderBrandFilters();
+            renderProducts();
+        });
+
+        container.appendChild(button);
+    });
+}
+
 function renderProducts() {
-    const container = document.getElementById("products");
+    const container = $("products");
+    const search = $("search").value.toLowerCase().trim();
 
-    const search = document.getElementById("search")
-        .value.toLowerCase().trim();
-
-    container.innerHTML = "";
+    container.replaceChildren();
 
     const filtered = products.filter(product => {
         const matchesBrand =
             selectedBrand === "all" ||
             product.brand.toLowerCase() === selectedBrand;
 
-        const searchableText = (
+        const text = (
             product.brand + " " +
             product.model + " " +
-            product.variants.map(v => v.name).join(" ")
+            product.variant
         ).toLowerCase();
 
-        return matchesBrand && searchableText.includes(search);
+        return matchesBrand && text.includes(search);
     });
 
     if (filtered.length === 0) {
-        container.innerHTML =
-            '<p class="empty">No matching mobiles found.</p>';
+        showStatus("No matching mobiles found.");
         return;
     }
 
+    const grouped = new Map();
+
     filtered.forEach(product => {
-        const card = document.createElement("div");
+        const key = JSON.stringify([
+            product.brand.toLowerCase(),
+            product.model.toLowerCase()
+        ]);
+
+        if (!grouped.has(key)) {
+            grouped.set(key, {
+                brand: product.brand,
+                model: product.model,
+                variants: []
+            });
+        }
+
+        grouped.get(key).variants.push(product);
+    });
+
+    grouped.forEach(group => {
+        const card = document.createElement("article");
         card.className = "product";
+
+        const image = document.createElement("img");
+        image.alt = group.brand + " " + group.model;
+        image.loading = "lazy";
+        image.style.display = "none";
 
         const brand = document.createElement("p");
         brand.className = "brand-label";
-        brand.textContent = product.brand;
+        brand.textContent = group.brand;
 
         const title = document.createElement("h3");
-        title.textContent = product.model;
+        title.textContent = group.model;
 
         const label = document.createElement("p");
         label.textContent = "Select RAM / Storage";
@@ -428,13 +420,13 @@ function renderProducts() {
         const select = document.createElement("select");
         select.setAttribute(
             "aria-label",
-            "Select variant for " + product.model
+            "Select variant for " + group.model
         );
 
-        product.variants.forEach((variant, index) => {
+        group.variants.forEach((variant, index) => {
             const option = document.createElement("option");
-            option.value = index;
-            option.textContent = variant.name;
+            option.value = String(index);
+            option.textContent = variant.variant;
             select.appendChild(option);
         });
 
@@ -449,47 +441,70 @@ function renderProducts() {
 
         const stock = document.createElement("p");
         stock.className = "stock";
-        stock.textContent = "Stock: Contact for availability";
-
-        const detailsButton = document.createElement("button");
-        detailsButton.textContent = "View Details";
 
         function updateVariant() {
-            const variant = product.variants[Number(select.value)];
+            const variant =
+                group.variants[Number(select.value)];
 
-            onlinePrice.innerHTML =
-                "Online Price: <del>" +
-                formatPrice(variant.online) +
-                "</del>";
+            const online = Number(variant.online_price);
+            const our = Number(variant.our_price);
+            const saving = Math.max(0, online - our);
+
+            onlinePrice.replaceChildren();
+
+            onlinePrice.append(
+                document.createTextNode("Online Price: ")
+            );
+
+            const crossed = document.createElement("del");
+            crossed.textContent = formatPrice(online);
+            onlinePrice.appendChild(crossed);
 
             ourPrice.textContent =
-                "Our Price: " + formatPrice(variant.our);
-
-            const saving = variant.online - variant.our;
+                "Our Price: " + formatPrice(our);
 
             savings.textContent =
                 saving > 0
-                ? "You Save " + formatPrice(saving)
-                : "Our Wholesale Price";
+                    ? "You Save " + formatPrice(saving)
+                    : "Our Wholesale Price";
+
+            stock.textContent =
+                variant.in_stock
+                    ? "● In Stock"
+                    : "● Out of Stock";
+
+            stock.className =
+                "stock " +
+                (variant.in_stock ? "in-stock" : "out-stock");
+
+            image.style.display = "none";
+            image.removeAttribute("src");
+
+            if (variant.image_url) {
+                try {
+                    const url = new URL(variant.image_url);
+
+                    if (
+                        url.protocol === "https:" ||
+                        url.protocol === "http:"
+                    ) {
+                        image.src = url.href;
+                        image.style.display = "block";
+                    }
+                } catch (error) {
+                    console.warn("Invalid product image URL");
+                }
+            }
         }
+
+        image.addEventListener("error", () => {
+            image.style.display = "none";
+        });
 
         select.addEventListener("change", updateVariant);
 
-        detailsButton.addEventListener("click", () => {
-            const variant = product.variants[Number(select.value)];
-
-            alert(
-                product.brand + " " + product.model +
-                "\nVariant: " + variant.name +
-                "\nOnline Price: " + formatPrice(variant.online) +
-                "\nOur Price: " + formatPrice(variant.our) +
-                "\nSavings: " +
-                formatPrice(variant.online - variant.our) +
-                "\n\nContact Anil Wholesaler for stock availability."
-            );
-        });
-
         card.append(
+            image,
             brand,
             title,
             label,
@@ -497,8 +512,7 @@ function renderProducts() {
             onlinePrice,
             ourPrice,
             savings,
-            stock,
-            detailsButton
+            stock
         );
 
         container.appendChild(card);
@@ -507,7 +521,9 @@ function renderProducts() {
     });
 }
 
-renderProducts();
+$("search").addEventListener("input", renderProducts);
+
+loadProducts();
 
 </script>
 
