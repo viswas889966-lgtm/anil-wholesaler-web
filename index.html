@@ -3,10 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anil Wholesaler | Mobile Wholesale Orders</title>
+<title>Anil Wholesaler | Mobile Wholesale Store</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
     margin: 0;
@@ -18,19 +24,24 @@ body {
 header {
     background: #102a43;
     color: white;
-    padding: 22px;
+    padding: 25px 15px;
     text-align: center;
 }
 
-header h1 { margin: 0; }
-header p { color: #cbd5e1; }
+header h1 {
+    margin: 0;
+}
+
+header p {
+    color: #cbd5e1;
+}
 
 nav {
     background: white;
     padding: 16px;
     display: flex;
     justify-content: center;
-    gap: 25px;
+    gap: 20px;
     flex-wrap: wrap;
     box-shadow: 0 2px 8px #0001;
 }
@@ -41,6 +52,10 @@ nav a {
     font-weight: bold;
 }
 
+nav a:hover {
+    color: #087f8c;
+}
+
 .hero {
     background: linear-gradient(135deg, #123b66, #087f8c);
     color: white;
@@ -48,7 +63,9 @@ nav a {
     text-align: center;
 }
 
-.hero h2 { font-size: 32px; }
+.hero h2 {
+    font-size: 32px;
+}
 
 .container {
     max-width: 1200px;
@@ -57,11 +74,11 @@ nav a {
 }
 
 input, select, textarea {
+    width: 100%;
     padding: 12px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     font-size: 16px;
-    width: 100%;
 }
 
 .search {
@@ -87,7 +104,9 @@ button {
     font-weight: bold;
 }
 
-button:hover { background: #0b4b7c; }
+button:hover {
+    background: #0b4b7c;
+}
 
 button:disabled {
     background: #94a3b8;
@@ -117,7 +136,9 @@ button:disabled {
     object-fit: contain;
 }
 
-.product h3 { color: #123b66; }
+.product h3 {
+    color: #123b66;
+}
 
 .brand {
     color: #64748b;
@@ -131,14 +152,18 @@ button:disabled {
     font-weight: bold;
 }
 
-.online { color: #64748b; }
+.online {
+    color: #64748b;
+}
 
 .saving {
     color: #087f5b;
     font-weight: bold;
 }
 
-.stock { color: #64748b; }
+.stock {
+    color: #64748b;
+}
 
 .product select {
     margin: 10px 0;
@@ -149,7 +174,9 @@ button:disabled {
     margin-top: 12px;
 }
 
-.panel { margin-top: 30px; }
+.panel {
+    margin-top: 30px;
+}
 
 .cart-item {
     border-bottom: 1px solid #e2e8f0;
@@ -184,9 +211,13 @@ label {
     margin-bottom: 6px;
 }
 
-.form-field { margin-bottom: 16px; }
+.form-field {
+    margin-bottom: 16px;
+}
 
-.full { grid-column: 1 / -1; }
+.full {
+    grid-column: 1 / -1;
+}
 
 .notice {
     background: #e0f2fe;
@@ -196,10 +227,11 @@ label {
     margin: 20px 0;
 }
 
-#message {
+#message, #trackingResult {
     padding: 12px;
     font-weight: bold;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 footer {
@@ -210,10 +242,18 @@ footer {
     margin-top: 40px;
 }
 
-@media(max-width: 600px) {
-    .form-grid { grid-template-columns: 1fr; }
-    .hero h2 { font-size: 25px; }
-    header h1 { font-size: 24px; }
+@media(max-width:600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
 }
 </style>
 </head>
@@ -229,6 +269,7 @@ footer {
     <a href="#products">Mobiles</a>
     <a href="#cart">Shopping Cart</a>
     <a href="#checkout">Place Order</a>
+    <a href="#tracking">📦 Track Order</a>
     <a href="#contact">Contact</a>
 </nav>
 
@@ -244,7 +285,7 @@ footer {
         <input
             id="search"
             type="search"
-            placeholder="Search Vivo, OPPO, iQOO, models..."
+            placeholder="Search mobile brand, model or variant..."
             aria-label="Search products">
     </div>
 
@@ -256,7 +297,9 @@ footer {
         Loading products...
     </section>
 
+    <!-- SHOPPING CART -->
     <section id="cart" class="panel">
+
         <h2>🛒 Your Shopping Cart</h2>
 
         <div id="cartItems">
@@ -268,8 +311,10 @@ footer {
         </p>
 
         <a href="#checkout">Continue to Order Form ↓</a>
+
     </section>
 
+    <!-- CHECKOUT -->
     <section id="checkout" class="panel">
 
         <h2>📋 Place Your Wholesale Order</h2>
@@ -311,8 +356,13 @@ footer {
                 </div>
 
                 <div class="form-field full">
-                    <label for="address">Delivery Address (Optional)</label>
-                    <textarea id="address" rows="3" maxlength="500"></textarea>
+                    <label for="address">
+                        Delivery Address (Optional)
+                    </label>
+                    <textarea
+                        id="address"
+                        rows="3"
+                        maxlength="500"></textarea>
                 </div>
 
             </div>
@@ -324,6 +374,48 @@ footer {
         </form>
 
         <p id="message" role="status" aria-live="polite"></p>
+
+    </section>
+
+    <!-- ORDER TRACKING -->
+    <section id="tracking" class="panel">
+
+        <h2>📦 Track Your Order</h2>
+
+        <p>
+            Enter your tracking code and the mobile number
+            used when placing your order.
+        </p>
+
+        <form id="trackingForm">
+
+            <div class="form-field">
+                <label for="trackingCode">Tracking Code</label>
+                <input
+                    id="trackingCode"
+                    type="text"
+                    placeholder="Enter tracking code"
+                    required>
+            </div>
+
+            <div class="form-field">
+                <label for="trackingPhone">Mobile Number</label>
+                <input
+                    id="trackingPhone"
+                    type="tel"
+                    inputmode="numeric"
+                    pattern="[0-9]{10}"
+                    placeholder="10-digit mobile number"
+                    required>
+            </div>
+
+            <button id="trackButton" type="submit">
+                Track Order
+            </button>
+
+        </form>
+
+        <p id="trackingResult" role="status" aria-live="polite"></p>
 
     </section>
 
@@ -339,10 +431,14 @@ footer {
 
 <script>
 
-// ENTER THE SAME VALUES USED IN admin.html
+// ========================================
+// ENTER YOUR SUPABASE CONNECTION DETAILS
+// ========================================
 
 const SUPABASE_URL = "https://weqwiunfeznyhgreuuty.supabase.co";
 const SUPABASE_KEY = "sb_publishable_p0pnjFVe4dMA7wINYpXy3w_r8BwtSjZ";
+
+// ========================================
 
 const db = window.supabase.createClient(
     SUPABASE_URL,
@@ -359,6 +455,7 @@ function money(value) {
     return "₹" + Number(value).toLocaleString("en-IN");
 }
 
+// LOAD PRODUCTS
 async function loadProducts() {
     const { data, error } = await db
         .from("products")
@@ -389,6 +486,7 @@ function renderFilters() {
     brands.forEach(brand => {
         const button = document.createElement("button");
         button.type = "button";
+
         button.textContent =
             brand === "all" ? "All Brands" : brand.toUpperCase();
 
@@ -501,7 +599,8 @@ function renderProducts() {
             del.textContent = money(p.online_price);
             online.appendChild(del);
 
-            price.textContent = "Our Price: " + money(p.our_price);
+            price.textContent =
+                "Our Price: " + money(p.our_price);
 
             const savings = Math.max(
                 0,
@@ -554,6 +653,7 @@ function renderProducts() {
     });
 }
 
+// SHOPPING CART
 function addToCart(product) {
     if (!product.in_stock) return;
 
@@ -600,7 +700,8 @@ function renderCart() {
         name.textContent = item.name + " - " + item.variant;
 
         const price = document.createElement("p");
-        price.textContent = "Unit Price: " + money(item.price);
+        price.textContent =
+            "Unit Price: " + money(item.price);
 
         const label = document.createElement("label");
         label.textContent = "Quantity";
@@ -635,15 +736,21 @@ function renderCart() {
         subtotal.textContent =
             "Subtotal: " + money(item.price * item.quantity);
 
-        row.append(name, price, label, quantity, remove, subtotal);
+        row.append(
+            name, price, label,
+            quantity, remove, subtotal
+        );
+
         box.appendChild(row);
 
         total += item.price * item.quantity;
     });
 
-    $("cartTotal").textContent = "Total: " + money(total);
+    $("cartTotal").textContent =
+        "Total: " + money(total);
 }
 
+// PLACE ORDER
 $("orderForm").addEventListener("submit", async event => {
     event.preventDefault();
 
@@ -655,7 +762,9 @@ $("orderForm").addEventListener("submit", async event => {
 
     const button = $("placeOrderButton");
     button.disabled = true;
-    $("message").textContent = "Submitting your order...";
+
+    $("message").textContent =
+        "Submitting your order...";
 
     const items = cart.map(item => ({
         product_id: item.id,
@@ -663,21 +772,29 @@ $("orderForm").addEventListener("submit", async event => {
     }));
 
     try {
-        const { data, error } = await db.rpc("place_order", {
-            p_shop_name: $("shopName").value.trim(),
-            p_customer_name: $("customerName").value.trim(),
-            p_phone: $("phone").value.trim(),
-            p_place: $("place").value.trim(),
-            p_address: $("address").value.trim(),
-            p_items: items
-        });
+        const { data, error } = await db.rpc(
+            "place_order_with_tracking",
+            {
+                p_shop_name: $("shopName").value.trim(),
+                p_customer_name: $("customerName").value.trim(),
+                p_phone: $("phone").value.trim(),
+                p_place: $("place").value.trim(),
+                p_address: $("address").value.trim(),
+                p_items: items
+            }
+        );
 
         if (error) throw error;
 
         $("message").textContent =
             "✅ Order placed successfully!\n" +
-            "Order Number: " + data + "\n" +
-            "Our team will contact you to confirm your order.";
+            "Order Number: #" + data.order_number + "\n" +
+            "Tracking Code: " + data.tracking_code + "\n\n" +
+            "IMPORTANT: Save your tracking code!\n" +
+            "Use this code and your mobile number to track your order.";
+
+        $("trackingCode").value = data.tracking_code;
+        $("trackingPhone").value = $("phone").value.trim();
 
         cart = [];
         renderCart();
@@ -687,6 +804,50 @@ $("orderForm").addEventListener("submit", async event => {
         console.error(error);
         $("message").textContent =
             "Order could not be submitted: " + error.message;
+    } finally {
+        button.disabled = false;
+    }
+});
+
+// TRACK ORDER
+$("trackingForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const trackingCode = $("trackingCode").value.trim();
+    const phone = $("trackingPhone").value.trim();
+
+    const result = $("trackingResult");
+    const button = $("trackButton");
+
+    button.disabled = true;
+    result.textContent = "Checking your order...";
+
+    try {
+        const { data, error } = await db.rpc("track_order", {
+            p_tracking_code: trackingCode,
+            p_phone: phone
+        });
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+            result.textContent =
+                "No order found. Check your tracking code and mobile number.";
+            return;
+        }
+
+        const order = data[0];
+
+        result.textContent =
+            "Order Number: #" + order.order_number + "\n" +
+            "Status: " + order.order_status + "\n" +
+            "Order Date: " +
+            new Date(order.order_date).toLocaleString("en-IN");
+
+    } catch (error) {
+        console.error(error);
+        result.textContent =
+            "Unable to track order. Please check your details.";
     } finally {
         button.disabled = false;
     }
