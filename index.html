@@ -1,217 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Anil Wholesaler | Premium Mobile Store</title>
+<title>Anil Wholesaler | Mobile Wholesale Orders</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    background: #101010;
-    color: white;
     font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #172b4d;
 }
 
 header {
-    background: #000;
-    padding: 25px 15px;
+    background: #102a43;
+    color: white;
+    padding: 22px;
     text-align: center;
-    border-bottom: 2px solid #d4af37;
 }
 
-header h1 {
-    color: #d4af37;
-    margin: 0;
-    font-size: 30px;
-}
-
-header p {
-    color: #aaa;
-}
+header h1 { margin: 0; }
+header p { color: #cbd5e1; }
 
 nav {
-    background: #1c1c1c;
+    background: white;
     padding: 16px;
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px #0001;
 }
 
 nav a {
-    color: #d4af37;
+    color: #123b66;
     text-decoration: none;
-    margin: 12px;
     font-weight: bold;
 }
 
-.banner {
-    background: linear-gradient(135deg, #161616, #4b3910);
+.hero {
+    background: linear-gradient(135deg, #123b66, #087f8c);
+    color: white;
     padding: 55px 20px;
     text-align: center;
 }
 
-.banner h2 {
-    color: #f1d275;
-    font-size: 32px;
+.hero h2 { font-size: 32px; }
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
 }
 
-.banner p {
-    color: #eee;
-}
-
-.search-box {
-    text-align: center;
-    padding: 25px 15px;
-}
-
-.search-box input {
-    width: 100%;
-    max-width: 550px;
-    padding: 15px;
-    border: 1px solid #d4af37;
+input, select, textarea {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
     border-radius: 8px;
-    background: #222;
-    color: white;
     font-size: 16px;
+    width: 100%;
 }
 
-.brands {
-    text-align: center;
-    padding: 10px;
+.search {
+    max-width: 550px;
+    margin: 25px auto;
 }
 
-.brands button {
-    background: #222;
-    color: #d4af37;
-    border: 1px solid #d4af37;
-    padding: 12px 20px;
-    margin: 5px;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-.brands button:hover,
-.brands button.active {
-    background: #d4af37;
-    color: black;
-}
-
-.products {
+.filters {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 24px;
-    padding: 30px 15px;
+    gap: 10px;
+    margin-bottom: 25px;
 }
 
-.product {
-    background: #1c1c1c;
-    border: 1px solid #444;
-    border-radius: 12px;
+button {
+    background: #1264a3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover { background: #0b4b7c; }
+
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.filters button.active {
+    background: #087f8c;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product, .panel {
+    background: white;
+    border-radius: 14px;
     padding: 22px;
-    width: 290px;
-    text-align: center;
+    box-shadow: 0 3px 15px #00000012;
 }
 
 .product img {
     width: 100%;
-    height: 190px;
+    height: 180px;
     object-fit: contain;
-    background: #fff;
-    border-radius: 8px;
-    margin-bottom: 15px;
 }
 
-.product h3 {
-    color: #f1d275;
-    font-size: 22px;
-}
+.product h3 { color: #123b66; }
 
-.brand-label {
-    color: #aaa;
+.brand {
+    color: #64748b;
     text-transform: uppercase;
     font-size: 13px;
-    letter-spacing: 2px;
 }
+
+.price {
+    color: #087f5b;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.online { color: #64748b; }
+
+.saving {
+    color: #087f5b;
+    font-weight: bold;
+}
+
+.stock { color: #64748b; }
 
 .product select {
-    background: #292929;
-    color: white;
-    border: 1px solid #d4af37;
-    border-radius: 6px;
-    padding: 12px;
+    margin: 10px 0;
+}
+
+.product button {
     width: 100%;
-    margin: 12px 0;
-    font-size: 15px;
+    margin-top: 12px;
 }
 
-.online-price {
-    color: #aaa;
-    font-size: 17px;
+.panel { margin-top: 30px; }
+
+.cart-item {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 0;
 }
 
-.our-price {
-    color: #f1d275;
-    font-size: 27px;
+.cart-item input {
+    width: 85px;
+}
+
+.cart-item button {
+    background: #c24141;
+    margin-left: 10px;
+}
+
+.total {
+    font-size: 23px;
     font-weight: bold;
-    margin: 12px 0;
+    color: #087f5b;
+    margin-top: 20px;
 }
 
-.savings {
-    display: inline-block;
-    background: #163b29;
-    color: #64e6a2;
-    padding: 9px 14px;
-    border-radius: 20px;
-    font-size: 14px;
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+label {
+    display: block;
     font-weight: bold;
+    margin-bottom: 6px;
 }
 
-.stock {
-    font-size: 14px;
-    margin-top: 15px;
+.form-field { margin-bottom: 16px; }
+
+.full { grid-column: 1 / -1; }
+
+.notice {
+    background: #e0f2fe;
+    color: #075985;
+    padding: 14px;
+    border-radius: 8px;
+    margin: 20px 0;
 }
 
-.in-stock {
-    color: #70e6a6;
-}
-
-.out-stock {
-    color: #ff8585;
-}
-
-.empty {
-    text-align: center;
-    color: #aaa;
-    padding: 30px;
+#message {
+    padding: 12px;
+    font-weight: bold;
+    white-space: pre-wrap;
 }
 
 footer {
-    background: black;
-    text-align: center;
+    background: #102a43;
+    color: white;
     padding: 30px;
-    color: #aaa;
-    border-top: 1px solid #333;
+    text-align: center;
+    margin-top: 40px;
 }
 
-@media(max-width:600px) {
-    header h1 {
-        font-size: 24px;
-    }
-
-    .banner h2 {
-        font-size: 26px;
-    }
-
-    .product {
-        width: 100%;
-        max-width: 380px;
-    }
+@media(max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .hero h2 { font-size: 25px; }
+    header h1 { font-size: 24px; }
 }
 </style>
 </head>
@@ -219,60 +221,128 @@ footer {
 <body>
 
 <header>
-    <h1>ANIL WHOLESALER</h1>
-    <p>Premium Mobile Wholesale Store</p>
+    <h1>📱 ANIL WHOLESALER</h1>
+    <p>Your Trusted Mobile Wholesale Partner</p>
 </header>
 
 <nav>
-    <a href="#">Home</a>
     <a href="#products">Mobiles</a>
+    <a href="#cart">Shopping Cart</a>
+    <a href="#checkout">Place Order</a>
     <a href="#contact">Contact</a>
 </nav>
 
-<div class="banner">
-    <h2>Premium Smartphones</h2>
-    <p>Discover Our Best Wholesale Mobile Prices</p>
-</div>
-
-<div class="search-box">
-    <input
-        type="search"
-        id="search"
-        placeholder="Search mobile brand, model or variant..."
-        aria-label="Search mobile products">
-</div>
-
-<div class="brands" id="brandFilters">
-    <button class="active" data-brand="all">
-        All Brands
-    </button>
-</div>
-
-<section class="products" id="products">
-    <p class="empty">Loading products...</p>
+<section class="hero">
+    <h2>Wholesale Mobiles at Great Prices</h2>
+    <p>Browse • Add to Cart • Place Your Order</p>
+    <p>No Online Payment Required</p>
 </section>
 
+<main class="container">
+
+    <div class="search">
+        <input
+            id="search"
+            type="search"
+            placeholder="Search Vivo, OPPO, iQOO, models..."
+            aria-label="Search products">
+    </div>
+
+    <div id="filters" class="filters"></div>
+
+    <h2>Available Mobiles</h2>
+
+    <section id="products" class="products">
+        Loading products...
+    </section>
+
+    <section id="cart" class="panel">
+        <h2>🛒 Your Shopping Cart</h2>
+
+        <div id="cartItems">
+            Your cart is empty.
+        </div>
+
+        <p id="cartTotal" class="total">
+            Total: ₹0
+        </p>
+
+        <a href="#checkout">Continue to Order Form ↓</a>
+    </section>
+
+    <section id="checkout" class="panel">
+
+        <h2>📋 Place Your Wholesale Order</h2>
+
+        <div class="notice">
+            No online payment is required.
+            Our team will contact you to confirm your order.
+            Prices and availability are subject to confirmation.
+        </div>
+
+        <form id="orderForm">
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="shopName">Shop Name *</label>
+                    <input id="shopName" required maxlength="100">
+                </div>
+
+                <div class="form-field">
+                    <label for="customerName">Your Name *</label>
+                    <input id="customerName" required maxlength="100">
+                </div>
+
+                <div class="form-field">
+                    <label for="phone">Mobile Number *</label>
+                    <input
+                        id="phone"
+                        type="tel"
+                        inputmode="numeric"
+                        pattern="[0-9]{10}"
+                        placeholder="10-digit mobile number"
+                        required>
+                </div>
+
+                <div class="form-field">
+                    <label for="place">Place / City *</label>
+                    <input id="place" required maxlength="100">
+                </div>
+
+                <div class="form-field full">
+                    <label for="address">Delivery Address (Optional)</label>
+                    <textarea id="address" rows="3" maxlength="500"></textarea>
+                </div>
+
+            </div>
+
+            <button id="placeOrderButton" type="submit">
+                Place Order
+            </button>
+
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+    </section>
+
+</main>
+
 <footer id="contact">
-    <h3 style="color:#d4af37">ANIL WHOLESALER</h3>
-    <p>Premium Mobile Wholesale Business</p>
-    <p>Contact us for stock availability and bulk orders.</p>
-    <p>© Anil Wholesaler. All Rights Reserved.</p>
+    <h3>ANIL WHOLESALER</h3>
+    <p>Mobile Wholesale Business</p>
+    <p>Contact us for bulk orders and stock availability.</p>
 </footer>
 
-<!-- Supabase library must load before our JavaScript -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 
 <script>
 
-// ========================================
-// ENTER YOUR SUPABASE CONNECTION DETAILS
-// ========================================
+// ENTER THE SAME VALUES USED IN admin.html
 
 const SUPABASE_URL = "https://weqwiunfeznyhgreuuty.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_p0pnjFVe4dMA7wINYpXy3w_r8BwtSjZ";
-
-// ========================================
 
 const db = window.supabase.createClient(
     SUPABASE_URL,
@@ -280,49 +350,36 @@ const db = window.supabase.createClient(
 );
 
 let products = [];
+let cart = [];
 let selectedBrand = "all";
 
 const $ = id => document.getElementById(id);
 
-function formatPrice(price) {
-    return "₹" + Number(price).toLocaleString("en-IN");
-}
-
-function showStatus(message) {
-    const container = $("products");
-    container.replaceChildren();
-
-    const paragraph = document.createElement("p");
-    paragraph.className = "empty";
-    paragraph.textContent = message;
-
-    container.appendChild(paragraph);
+function money(value) {
+    return "₹" + Number(value).toLocaleString("en-IN");
 }
 
 async function loadProducts() {
-    showStatus("Loading products...");
-
     const { data, error } = await db
         .from("products")
         .select("*")
-        .order("id", { ascending: true });
+        .order("id");
 
     if (error) {
-        console.error("Supabase error:", error);
-        showStatus("Unable to load products. Please try again.");
+        console.error(error);
+        $("products").textContent =
+            "Unable to load products. Please refresh.";
         return;
     }
 
     products = data || [];
-
-    renderBrandFilters();
+    renderFilters();
     renderProducts();
 }
 
-function renderBrandFilters() {
-    const container = $("brandFilters");
-
-    container.replaceChildren();
+function renderFilters() {
+    const box = $("filters");
+    box.replaceChildren();
 
     const brands = [
         "all",
@@ -331,91 +388,79 @@ function renderBrandFilters() {
 
     brands.forEach(brand => {
         const button = document.createElement("button");
-
         button.type = "button";
-        button.dataset.brand = brand;
-
         button.textContent =
-            brand === "all"
-                ? "All Brands"
-                : brand.toUpperCase();
+            brand === "all" ? "All Brands" : brand.toUpperCase();
 
         if (brand === selectedBrand) {
             button.classList.add("active");
         }
 
-        button.addEventListener("click", () => {
+        button.onclick = () => {
             selectedBrand = brand;
-            renderBrandFilters();
+            renderFilters();
             renderProducts();
-        });
+        };
 
-        container.appendChild(button);
+        box.appendChild(button);
     });
 }
 
 function renderProducts() {
-    const container = $("products");
+    const box = $("products");
+    box.replaceChildren();
+
     const search = $("search").value.toLowerCase().trim();
 
-    container.replaceChildren();
-
-    const filtered = products.filter(product => {
-        const matchesBrand =
+    const filtered = products.filter(p => {
+        const brandMatch =
             selectedBrand === "all" ||
-            product.brand.toLowerCase() === selectedBrand;
+            p.brand.toLowerCase() === selectedBrand;
 
-        const text = (
-            product.brand + " " +
-            product.model + " " +
-            product.variant
-        ).toLowerCase();
+        const text =
+            `${p.brand} ${p.model} ${p.variant}`.toLowerCase();
 
-        return matchesBrand && text.includes(search);
+        return brandMatch && text.includes(search);
     });
 
-    if (filtered.length === 0) {
-        showStatus("No matching mobiles found.");
+    if (!filtered.length) {
+        box.textContent = "No matching mobiles found.";
         return;
     }
 
-    const grouped = new Map();
+    const groups = new Map();
 
-    filtered.forEach(product => {
+    filtered.forEach(p => {
         const key = JSON.stringify([
-            product.brand.toLowerCase(),
-            product.model.toLowerCase()
+            p.brand.toLowerCase(),
+            p.model.toLowerCase()
         ]);
 
-        if (!grouped.has(key)) {
-            grouped.set(key, {
-                brand: product.brand,
-                model: product.model,
+        if (!groups.has(key)) {
+            groups.set(key, {
+                brand: p.brand,
+                model: p.model,
                 variants: []
             });
         }
 
-        grouped.get(key).variants.push(product);
+        groups.get(key).variants.push(p);
     });
 
-    grouped.forEach(group => {
+    groups.forEach(group => {
         const card = document.createElement("article");
         card.className = "product";
 
         const image = document.createElement("img");
         image.alt = group.brand + " " + group.model;
-        image.loading = "lazy";
         image.style.display = "none";
 
         const brand = document.createElement("p");
-        brand.className = "brand-label";
+        brand.className = "brand";
         brand.textContent = group.brand;
 
         const title = document.createElement("h3");
         title.textContent = group.model;
-
-        const label = document.createElement("p");
-        label.textContent = "Select RAM / Storage";
 
         const select = document.createElement("select");
         select.setAttribute(
@@ -423,107 +468,234 @@ function renderProducts() {
             "Select variant for " + group.model
         );
 
-        group.variants.forEach((variant, index) => {
+        group.variants.forEach((p, i) => {
             const option = document.createElement("option");
-            option.value = String(index);
-            option.textContent = variant.variant;
+            option.value = i;
+            option.textContent = p.variant;
             select.appendChild(option);
         });
 
-        const onlinePrice = document.createElement("p");
-        onlinePrice.className = "online-price";
+        const online = document.createElement("p");
+        online.className = "online";
 
-        const ourPrice = document.createElement("p");
-        ourPrice.className = "our-price";
+        const price = document.createElement("p");
+        price.className = "price";
 
-        const savings = document.createElement("p");
-        savings.className = "savings";
+        const saving = document.createElement("p");
+        saving.className = "saving";
 
         const stock = document.createElement("p");
         stock.className = "stock";
 
+        const button = document.createElement("button");
+        button.textContent = "Add to Cart";
+
         function updateVariant() {
-            const variant =
-                group.variants[Number(select.value)];
+            const p = group.variants[Number(select.value)];
 
-            const online = Number(variant.online_price);
-            const our = Number(variant.our_price);
-            const saving = Math.max(0, online - our);
-
-            onlinePrice.replaceChildren();
-
-            onlinePrice.append(
+            online.replaceChildren(
                 document.createTextNode("Online Price: ")
             );
 
-            const crossed = document.createElement("del");
-            crossed.textContent = formatPrice(online);
-            onlinePrice.appendChild(crossed);
+            const del = document.createElement("del");
+            del.textContent = money(p.online_price);
+            online.appendChild(del);
 
-            ourPrice.textContent =
-                "Our Price: " + formatPrice(our);
+            price.textContent = "Our Price: " + money(p.our_price);
 
-            savings.textContent =
-                saving > 0
-                    ? "You Save " + formatPrice(saving)
-                    : "Our Wholesale Price";
+            const savings = Math.max(
+                0,
+                Number(p.online_price) - Number(p.our_price)
+            );
+
+            saving.textContent =
+                savings > 0 ? "Save " + money(savings) : "";
 
             stock.textContent =
-                variant.in_stock
-                    ? "● In Stock"
-                    : "● Out of Stock";
+                p.in_stock ? "● Available" : "● Out of Stock";
 
-            stock.className =
-                "stock " +
-                (variant.in_stock ? "in-stock" : "out-stock");
+            button.disabled = !p.in_stock;
 
             image.style.display = "none";
             image.removeAttribute("src");
 
-            if (variant.image_url) {
+            if (p.image_url) {
                 try {
-                    const url = new URL(variant.image_url);
+                    const url = new URL(p.image_url);
 
-                    if (
-                        url.protocol === "https:" ||
-                        url.protocol === "http:"
-                    ) {
+                    if (url.protocol === "https:") {
                         image.src = url.href;
                         image.style.display = "block";
                     }
-                } catch (error) {
-                    console.warn("Invalid product image URL");
+                } catch (e) {
+                    console.warn("Invalid image URL");
                 }
             }
         }
 
-        image.addEventListener("error", () => {
+        image.onerror = () => {
             image.style.display = "none";
-        });
+        };
 
-        select.addEventListener("change", updateVariant);
+        select.onchange = updateVariant;
+
+        button.onclick = () => {
+            const p = group.variants[Number(select.value)];
+            addToCart(p);
+        };
 
         card.append(
-            image,
-            brand,
-            title,
-            label,
-            select,
-            onlinePrice,
-            ourPrice,
-            savings,
-            stock
+            image, brand, title, select,
+            online, price, saving, stock, button
         );
 
-        container.appendChild(card);
-
+        box.appendChild(card);
         updateVariant();
     });
 }
 
+function addToCart(product) {
+    if (!product.in_stock) return;
+
+    const existing = cart.find(item => item.id === product.id);
+
+    if (existing) {
+        if (existing.quantity >= 100) {
+            alert("Maximum 100 units per product.");
+            return;
+        }
+
+        existing.quantity++;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.brand + " " + product.model,
+            variant: product.variant,
+            price: Number(product.our_price),
+            quantity: 1
+        });
+    }
+
+    renderCart();
+    $("cart").scrollIntoView({ behavior: "smooth" });
+}
+
+function renderCart() {
+    const box = $("cartItems");
+    box.replaceChildren();
+
+    if (!cart.length) {
+        box.textContent = "Your cart is empty.";
+        $("cartTotal").textContent = "Total: ₹0";
+        return;
+    }
+
+    let total = 0;
+
+    cart.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const name = document.createElement("h3");
+        name.textContent = item.name + " - " + item.variant;
+
+        const price = document.createElement("p");
+        price.textContent = "Unit Price: " + money(item.price);
+
+        const label = document.createElement("label");
+        label.textContent = "Quantity";
+
+        const quantity = document.createElement("input");
+        quantity.type = "number";
+        quantity.min = 1;
+        quantity.max = 100;
+        quantity.value = item.quantity;
+
+        quantity.onchange = () => {
+            const value = Number(quantity.value);
+
+            if (!Number.isInteger(value) || value < 1 || value > 100) {
+                quantity.value = item.quantity;
+                return;
+            }
+
+            item.quantity = value;
+            renderCart();
+        };
+
+        const remove = document.createElement("button");
+        remove.textContent = "Remove";
+
+        remove.onclick = () => {
+            cart = cart.filter(p => p.id !== item.id);
+            renderCart();
+        };
+
+        const subtotal = document.createElement("p");
+        subtotal.textContent =
+            "Subtotal: " + money(item.price * item.quantity);
+
+        row.append(name, price, label, quantity, remove, subtotal);
+        box.appendChild(row);
+
+        total += item.price * item.quantity;
+    });
+
+    $("cartTotal").textContent = "Total: " + money(total);
+}
+
+$("orderForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!cart.length) {
+        $("message").textContent =
+            "Please add at least one mobile to your cart.";
+        return;
+    }
+
+    const button = $("placeOrderButton");
+    button.disabled = true;
+    $("message").textContent = "Submitting your order...";
+
+    const items = cart.map(item => ({
+        product_id: item.id,
+        quantity: item.quantity
+    }));
+
+    try {
+        const { data, error } = await db.rpc("place_order", {
+            p_shop_name: $("shopName").value.trim(),
+            p_customer_name: $("customerName").value.trim(),
+            p_phone: $("phone").value.trim(),
+            p_place: $("place").value.trim(),
+            p_address: $("address").value.trim(),
+            p_items: items
+        });
+
+        if (error) throw error;
+
+        $("message").textContent =
+            "✅ Order placed successfully!\n" +
+            "Order Number: " + data + "\n" +
+            "Our team will contact you to confirm your order.";
+
+        cart = [];
+        renderCart();
+        $("orderForm").reset();
+
+    } catch (error) {
+        console.error(error);
+        $("message").textContent =
+            "Order could not be submitted: " + error.message;
+    } finally {
+        button.disabled = false;
+    }
+});
+
 $("search").addEventListener("input", renderProducts);
 
 loadProducts();
+renderCart();
 
 </script>
 
